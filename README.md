@@ -1,8 +1,8 @@
 # motion-offcuts
 
-Animations and a desktop hero from [jjmartin.co](https://jjmartin.co), free to reuse.
+Animations, a desktop hero and a page of relics from [jjmartin.co](https://jjmartin.co), free to reuse.
 
-These are pieces JJ designed for his site and then cut, in October 2026: most from the home page, and the grid that sat behind the rest of it. Alongside them is the desktop hero he designed for the site. The animations are small modules in plain JavaScript, with a demo page that runs every piece of their group. The hero is a React component with a Next.js demo. The demos use stand-in pictures made in code, so there is nothing to download and nothing of the site's own imagery in them. Take what is useful.
+These are pieces JJ designed for his site and then cut, in October 2026: most from the home page, and the grid that sat behind the rest of it. Alongside them are the desktop hero he designed for the site and the design of its live /steal-this page. The animations are small modules in plain JavaScript, with a demo page that runs every piece of their group. The hero and the relics are React with Next.js demos. The demos use stand-in pictures made in code, so there is nothing to download and nothing of the site's own imagery in them. Take what is useful.
 
 ## What is here
 
@@ -36,6 +36,12 @@ A React hero dressed as a desktop: a wallpaper under fluted glass, a cut-out fig
 
 [![Desktop hero](desktop-hero/docs/demo-desktop.jpg)](desktop-hero/)
 
+### [steal-this](steal-this/)
+
+Repos as relics burning under an eclipse: black mountains, a red corona, and a god for each repo in three.js. The design of the site's /steal-this page.
+
+[![Steal this](steal-this/screenshots/kings.jpg)](steal-this/)
+
 Each folder has its own README with the pieces, their options and where they came from.
 
 ## Run it
@@ -50,10 +56,14 @@ Then open `http://localhost:8000/`. The demo pages need a server because they lo
 
 Pages load Aboreto, Cormorant Garamond and EB Garamond from Google Fonts. Everything else is in the repo.
 
-The desktop hero is the exception. It is a React component with a Next.js demo, so it needs Node and an install:
+The desktop hero and the relics are the exception. They are React with Next.js demos, so they need Node and an install:
 
 ```
 cd desktop-hero && npm install && npm run dev
+```
+
+```
+cd steal-this && npm install && npm run dev
 ```
 
 Then open `http://localhost:3000/`.
@@ -94,6 +104,8 @@ The pieces are reworkings of ideas, not copies of anyone's code:
 - Bureau Cool's orbit tile, for the orbit.
 - The split-flap departure board, for the retype.
 - YUDHO's "I will survive" inspired the idea of a sprite in the rain. None of its art is included.
+
+The relics on /steal-this take ideas from Virgilio Villoresi's Babele Fantasma, Arrival, the Argonath and Juan de Ávalos's colossi; none of their imagery is included. Its music is streamed, never copied.
 
 The desktop hero uses [Paper Design's shaders](https://github.com/paper-design/shaders) (Apache-2.0) for its fluted glass, as a dependency. Its post icons port the shader's contour flute to a 2D canvas.
 

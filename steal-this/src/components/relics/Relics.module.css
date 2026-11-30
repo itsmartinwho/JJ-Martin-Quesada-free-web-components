@@ -1,0 +1,506 @@
+/* ── /steal-this: relics under an eclipse ──
+   The page is black: its ground (a CSS eclipse, then its canvas over it) is
+   fixed behind everything, the screen's size (`lvh`, so a phone's toolbars
+   coming and going do not re-frame it), and the relics' canvas lies over it,
+   travelling with the page. Down the page, a relic to a row: on
+   a wide screen its spot and its label side by side, the sides alternating,
+   so the relics wander down the dark; on a phone, the spot over its label,
+   centred. The relics are big. Type is the site's: the name in Cormorant,
+   its few words in EB Garamond, the links in small Aboreto, in bone over the
+   black, the links underlined in the relics' vermilion. */
+
+.page {
+  --nav-ink: light;
+  --ink: #f4ebe4;
+  --ink-soft: rgb(244 235 228 / 74%);
+  --vermilion: #ff5124;
+  --night: #050303;
+  /* Crisp dark letter shadow; `.label::before` provides the wider soft pool
+     without forcing 90px Gaussian text-shadow blurs over the live WebGL layers. */
+  --shade:
+    0 1px 3px rgb(5 3 3 / 88%),
+    0 2px 22px rgb(5 3 3 / 82%);
+  --rise: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  overflow-x: clip;
+  color: var(--ink);
+}
+
+/* The page under the ground (the overscroll, the first paint) is black, and
+   so is its scrollbar. */
+:global(body):has(.page) {
+  background: var(--night, #050303);
+  color-scheme: dark;
+}
+
+/* The page sets its own footer on the lake. */
+:global(body):has(.page) > :global(footer) {
+  display: none;
+}
+
+.page ::selection {
+  background: rgb(255 81 36 / 38%);
+  color: #fff;
+}
+
+/* ── The music ──
+   One mark under the nav's coin (Sound.tsx finds the coin and sets --at-x,
+   --at-y: its middle, the bar's foot), a little below the bar: a play
+   triangle, two bars while it plays, set in the titles' smoke type on a
+   small canvas of its own (veilMark.ts) — no rule under it. It stays there
+   as the page scrolls, so what it started can be stopped. Until that canvas
+   has drawn, and where there is no WebGL, the same glyph is a plain bone
+   drawing. YouTube's player is on the page out of sight, and shown under
+   the mark only if the browser will not start it unseen. */
+.sound {
+  --hit: calc(var(--glyph) + 16px);
+  position: fixed;
+  top: calc(var(--at-y) + 0.85rem);
+  left: var(--at-x);
+  z-index: 4;
+}
+
+.sound button {
+  position: absolute;
+  top: 0;
+  left: calc(var(--hit) / -2);
+  display: grid;
+  place-items: center;
+  width: var(--hit);
+  height: var(--hit);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sound canvas {
+  position: absolute;
+  top: calc((var(--hit) - var(--glyph)) / 2 - var(--pad-top));
+  left: calc((var(--hit) - var(--glyph)) / 2 - var(--pad-x));
+  width: calc(var(--glyph) + var(--pad-x) * 2);
+  height: calc(var(--glyph) + var(--pad-top) + var(--pad-bottom));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sound[data-veiled] canvas:not([data-lost]) {
+  opacity: 1;
+}
+
+.sound svg {
+  width: var(--glyph);
+  height: var(--glyph);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 0.85;
+  filter: drop-shadow(0 1px 3px rgb(5 3 3 / 88%));
+}
+
+.sound[data-veiled] canvas:not([data-lost]) + svg {
+  visibility: hidden;
+}
+
+.sound button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Asked for and not yet heard (the canvas breathes by itself). */
+.sound[data-state="loading"]:not([data-veiled]) svg {
+  animation: soundWait 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes soundWait {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 113px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  /* Out of sight, and out of the way of everything: a corner of it, not a pixel shown. */
+  clip-path: inset(0 100% 100% 0);
+}
+
+.sound[data-state="shown"] .player {
+  top: calc(var(--hit) + 0.6rem);
+  left: calc(var(--hit) / -2);
+  opacity: 1;
+  pointer-events: auto;
+  clip-path: none;
+  border-radius: 2px;
+  box-shadow: 0 2px 22px rgb(5 3 3 / 82%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound[data-state="loading"] svg {
+    animation: none;
+  }
+}
+
+/* ── The ground ──
+   Pure night `#050303` while WebGL boots (~40ms) so there is zero flash of
+   the simplified CSS fallback. The CSS eclipse & ember spots only paint if
+   hardware WebGL is genuinely unavailable (`[data-fallback]`). */
+.ground {
+  --sun-r: 27vh;
+  --sun-x: 66%;
+  --sun-y: 57%;
+  --moon-x: calc(var(--sun-x) - 0.59 * var(--sun-r));
+  --moon-y: calc(var(--sun-y) - 0.378 * var(--sun-r));
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  background: var(--night, #050303);
+  pointer-events: none;
+}
+
+.page[data-fallback] .ground {
+  background:
+    linear-gradient(180deg, transparent 0 63%, rgb(8 4 4 / 70%) 65%, #080404 66%, #0a0404 82%, #050303 86%, #040202 100%),
+    radial-gradient(circle var(--sun-r) at var(--moon-x) var(--moon-y), #090404 0 98.5%, transparent 100%),
+    radial-gradient(circle calc(var(--sun-r) * 1.3) at var(--moon-x) var(--moon-y), transparent 0 76%, rgb(255 81 36 / 28%) 77.5%, rgb(255 81 36 / 10%) 86%, transparent 100%),
+    radial-gradient(circle var(--sun-r) at var(--sun-x) var(--sun-y), #ffdbbd 0%, #ff7a4c 42%, #ff5124 78%, #f24a20 97%, rgb(255 81 36 / 40%) 99%, transparent 100%),
+    radial-gradient(circle calc(var(--sun-r) * 2.6) at var(--sun-x) var(--sun-y), rgb(58 15 10 / 95%) 36%, rgb(58 15 10 / 55%) 52%, rgb(58 15 10 / 18%) 74%, transparent 100%),
+    linear-gradient(180deg, #040202 0%, #080404 36%, #180806 56%, #3a0f0a 64%, #2a0b07 67%, #050303 100%);
+}
+
+/* A phone held upright: the shader draws the sun smaller and nearer the
+   middle, so the ranges still cut into it. */
+@media (max-aspect-ratio: 3 / 4) {
+  .ground {
+    --sun-r: 17vh;
+    --sun-x: 60%;
+    --sun-y: 55%;
+  }
+}
+
+/* The ground's own canvas, at the ground's low density, scaled up to fill it. */
+.groundCanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+/* ── The relics' layer ──
+   The relics are a transparent canvas that travels with the page: the
+   layer covers the page's box, and the canvas (126lvh) is re-anchored lazily
+   only when the viewport nears its overscan edge (scene.ts); between anchors
+   the browser scrolls it with the labels at native 120 Hz. */
+.relicLayer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.relicCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 126vh;
+  height: 126lvh;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  pointer-events: none;
+}
+
+.groundCanvas[data-ready],
+.relicCanvas[data-ready] {
+  opacity: 1;
+}
+
+/* ── The path down the valley ── */
+
+.path {
+  width: calc(100% - var(--gutter) * 2);
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(6.5rem, 13vh, 9.5rem) 0 clamp(7.5rem, 21vh, 14rem);
+  list-style: none;
+}
+
+.relic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(32rem, 72svh, 46rem);
+  column-gap: clamp(2rem, 5vw, 5.5rem);
+}
+
+/* Generous breathing room between entries so each relic owns the viewport. */
+.relic + .relic {
+  margin-top: clamp(4.5rem, 14vh, 9rem);
+}
+
+.relic:nth-child(even) .spot {
+  order: 2;
+  justify-self: start;
+}
+
+.relic:nth-child(even) .label {
+  justify-self: end;
+  text-align: right;
+}
+
+.relic:nth-child(even) .line {
+  margin-left: auto;
+}
+
+.relic:nth-child(even) .links {
+  justify-content: flex-end;
+}
+
+/* The relic's spot: the square the scene draws it in, and the pointer's link. */
+.spot {
+  position: relative;
+  display: block;
+  width: min(100%, 34.5rem);
+  aspect-ratio: 1;
+  justify-self: end;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Only shown when WebGL is truly unavailable (`[data-fallback]`). */
+.ember {
+  position: absolute;
+  inset: 18%;
+  display: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--glow) 35%, white) 0%,
+    color-mix(in srgb, var(--glow) 70%, transparent) 14%,
+    color-mix(in srgb, var(--glow) 22%, transparent) 42%,
+    transparent 70%
+  );
+}
+
+.page[data-fallback] .ember {
+  display: block;
+}
+
+/* The label: its words carry their own shadow (--shade), and under the whole
+   of it lies a wide, thin pool of the night — never a box, and never dense
+   enough to read as a disc on the sun — so the words hold wherever the
+   eclipse is behind them. A label rises in as its row comes near; before
+   the page's script runs, it is simply there. */
+.label {
+  position: relative;
+  max-width: 34rem;
+  text-shadow: var(--shade);
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  inset: -6.5rem -9.5rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(5 3 3 / 38%), rgb(5 3 3 / 22%) 45%, rgb(5 3 3 / 6%) 78%, transparent);
+  pointer-events: none;
+}
+
+.page[data-watch] .label {
+  opacity: 0;
+  transform: translateY(0.9rem);
+  transition:
+    opacity 1s ease,
+    transform 1.1s var(--rise);
+}
+
+.page[data-watch] .relic[data-seen] .label {
+  opacity: 1;
+  transform: none;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-caps), Georgia, serif;
+  font-size: clamp(1.88rem, 1.15rem + 1.9vw, 2.85rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.12;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.name a {
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    color 500ms ease,
+    text-shadow 400ms ease;
+}
+
+/* Once WebGL renders Veil smoke typography on the travelling relic canvas, the
+   DOM heading hands over to transparent while staying selectable, clickable,
+   and accessible (matching Hero.module.css). */
+.page[data-lit] .name[data-veil="on"] a {
+  color: transparent;
+  text-shadow: none;
+}
+
+.page[data-lit] .name[data-veil="on"] a::selection {
+  background: rgb(255 81 36 / 38%);
+  color: #f6e7db;
+}
+
+.relic:hover .name a,
+.relic:focus-within .name a {
+  text-shadow:
+    var(--shade),
+    0 0 26px color-mix(in srgb, var(--glow) 70%, transparent);
+}
+
+.page[data-lit] .relic:hover .name[data-veil="on"] a,
+.page[data-lit] .relic:focus-within .name[data-veil="on"] a {
+  text-shadow: none;
+}
+
+.name a:focus-visible,
+.links a:focus-visible {
+  outline: 1.5px solid var(--glow);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.line {
+  max-width: 29rem;
+  margin: 0.75rem 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.22rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.85rem;
+  margin: 1.15rem 0 0;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0 0.34rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--glow) 55%, transparent);
+  color: var(--ink);
+  font-family: var(--font-caps);
+  font-size: clamp(0.78rem, 0.72rem + 0.16vw, 0.86rem);
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 220ms ease;
+}
+
+.links a:hover {
+  border-color: var(--glow);
+}
+
+.links svg {
+  width: 0.72rem;
+  height: 0.72rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  transition: transform 220ms ease;
+}
+
+/* The arrow leans toward where it points, as the site's corner arrows do. */
+.links a:hover svg {
+  transform: translate(1px, -1px);
+}
+
+/* On a phone: the relic over its label, both centred, one after another. */
+@media (max-width: 760px) {
+  .relic {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    min-height: 0;
+    text-align: center;
+  }
+
+  .relic + .relic {
+    margin-top: clamp(6.25rem, 19vh, 9.5rem);
+  }
+
+  .spot,
+  .relic:nth-child(even) .spot {
+    order: 0;
+    width: min(94vw, 28.5rem);
+    justify-self: center;
+  }
+
+  .label,
+  .relic:nth-child(even) .label {
+    justify-self: center;
+    margin-top: -0.75rem;
+    text-align: center;
+  }
+
+  .relic:nth-child(even) .line {
+    margin-left: 0;
+  }
+
+  .links,
+  .relic:nth-child(even) .links {
+    justify-content: center;
+  }
+}
+
+/* Reduced motion: nothing slides; the title and the labels only fade. */
+@media (prefers-reduced-motion: reduce) {
+  .title {
+    animation-name: title-fade;
+  }
+
+  .page[data-watch] .label {
+    transform: none;
+    transition: opacity 1s ease;
+  }
+
+  .links svg {
+    transition: none;
+  }
+}
+
+@keyframes title-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

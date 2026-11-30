@@ -1,0 +1,44 @@
+/* The little the page needs from a site around it. */
+:root {
+  --gutter: max(clamp(16px, 4vw, 36px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --font-caps: var(--font-aboreto, system-ui), system-ui, sans-serif;
+  --font-serif: var(--font-eb-garamond, Georgia), Georgia, serif;
+  --nav-ink: light;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #0a0606;
+  color: #f4ebe4;
+  font-family: var(--font-serif);
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+::selection {
+  background: #ff5124;
+  color: #0a0606;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

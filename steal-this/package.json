@@ -1,0 +1,26 @@
+{
+  "name": "steal-this",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A page of repos as burning relics under an eclipse: black mountains, a red corona, and a god for each repo, in three.js.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.1.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.182.0",
+    "typescript": "^5"
+  }
+}
