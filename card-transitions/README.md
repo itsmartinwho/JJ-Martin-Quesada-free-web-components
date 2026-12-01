@@ -14,7 +14,7 @@ The cards are strung on a spiral whose axis leans, like a corkscrew. The card th
 
 | Stand-ins | On jjmartin.co |
 |---|---|
-| ![Helix on stand-in cards](screenshots/helix.jpg) | ![Helix on the site's cards](screenshots/helix-jjmartin.jpg) |
+| ![Helix on stand-in cards](screenshots/helix.jpg) | ![Helix on the site's cards](screenshots/helix-jjmartin.gif) |
 
 ### Calm (`helix.js`, `calm`)
 
@@ -22,7 +22,7 @@ The same maths with the axis upright, a third of the pull-back, and a longer hol
 
 | Stand-ins, on the white ground | On jjmartin.co |
 |---|---|
-| ![Calm on stand-in cards](screenshots/calm.jpg) | ![Calm on the site's cards](screenshots/calm-jjmartin.jpg) |
+| ![Calm on stand-in cards](screenshots/calm.jpg) | ![Calm on the site's cards](screenshots/calm-jjmartin.gif) |
 
 ### Ribbon (`ribbon.js`, `ribbon`)
 
@@ -30,7 +30,7 @@ The cards sit on one strip. Where two meet, the strip makes a half twist and for
 
 | Stand-ins | On jjmartin.co |
 |---|---|
-| ![Ribbon on stand-in cards](screenshots/ribbon.jpg) | ![Ribbon on the site's cards](screenshots/ribbon-jjmartin.jpg) |
+| ![Ribbon on stand-in cards](screenshots/ribbon.jpg) | ![Ribbon on the site's cards](screenshots/ribbon-jjmartin.gif) |
 
 ### Crate (`crate.js`, `crate`)
 
@@ -38,7 +38,7 @@ The cards as records in a diagonal crate. Each move has three beats that overlap
 
 | Stand-ins | On jjmartin.co |
 |---|---|
-| ![Crate on stand-in cards](screenshots/crate.jpg) | ![Crate on the site's cards](screenshots/crate-jjmartin.jpg) |
+| ![Crate on stand-in cards](screenshots/crate.jpg) | ![Crate on the site's cards](screenshots/crate-jjmartin.gif) |
 
 ### Sheets (`sheets.js`, `sheets`)
 
@@ -46,7 +46,7 @@ The next card slides up over the last. The last steps back, shrinks a little, ro
 
 | Stand-ins | On jjmartin.co |
 |---|---|
-| ![Sheets on stand-in cards](screenshots/sheets.jpg) | ![Sheets on the site's cards](screenshots/sheets-jjmartin.jpg) |
+| ![Sheets on stand-in cards](screenshots/sheets.jpg) | ![Sheets on the site's cards](screenshots/sheets-jjmartin.gif) |
 
 On the right, the helix is as it shipped; the other four were tried on the site's cards and not used.
 

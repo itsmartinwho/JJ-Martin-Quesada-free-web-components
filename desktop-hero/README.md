@@ -1,8 +1,14 @@
 # desktop-hero
 
-Part of [motion-offcuts](../README.md). Unlike the other pieces, which are modules in plain JavaScript, this one is a React component, with a Next.js demo. Paths below are relative to this folder.
+Part of [JJ-Martin-Quesada-free-web-components](../README.md). Unlike the other pieces, which are modules in plain JavaScript, this one is a React component, with a Next.js demo. Paths below are relative to this folder.
 
 A personal-desktop hero for React. Your name sits in the corner of a wallpaper read through fluted glass. A figure is cut out and stands on it. Your posts lie on it as files, each with its own live picture, and a dock holds your links. On a phone the same desktop becomes an iOS-style home screen, with the posts in a staircase, folders, and a full-width dock.
+
+![The hero on jjmartin.co: the dock magnifying under the pointer, posts lifting](docs/hero-jjmartin.gif)
+
+<p>
+  <img src="docs/hero-jjmartin-mobile.gif" width="32%" alt="On a phone: a folder opening from the home screen and closing" />
+</p>
 
 ![The hero on a desktop](docs/preview-desktop.jpg)
 

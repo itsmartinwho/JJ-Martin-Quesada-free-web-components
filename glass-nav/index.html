@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass nav</title>
+<meta name="description" content="A floating glass navigation bar whose ink and tone follow whatever is behind it. Plain HTML, CSS and JavaScript, no dependencies.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+  /* The demo page: bands of light and dark under the bar. A dark band says so
+     with `--nav-ink: light`, which is all the nav needs to know. */
+  :root { --display: "Cormorant Garamond", Georgia, serif; --serif: "EB Garamond", Georgia, serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: #1a1a1a; font: 19px/1.55 var(--serif); }
+  section { min-height: 78vh; display: grid; align-content: center; gap: 18px; padding: 120px var(--gutter, clamp(16px, 4vw, 36px)) 96px; position: relative; overflow: hidden; }
+  section > * { position: relative; max-width: 44rem; margin: 0; }
+  h1, h2 { font: 400 clamp(44px, 8vw, 104px)/.95 var(--display); letter-spacing: -.01em; margin: 0; }
+  h2 { font-size: clamp(36px, 6vw, 76px); }
+  .eyebrow { font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+  p { margin: 0; font-size: 20px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .light { background: #fff; color: #1a1a1a; }
+  .paper { background: #f1ede6; color: #1a1a1a; }
+  /* The declaration. Inherited by everything inside. */
+  .dark { --nav-ink: light; color: #fff; }
+  .night { background: radial-gradient(70% 80% at 80% 20%, #5a1d12 0%, transparent 60%), radial-gradient(60% 70% at 10% 90%, #1b2a55 0%, transparent 65%), #0a0a0c; }
+  .dune { background: linear-gradient(180deg, #1c2540 0%, #7a4a52 52%, #d68a5a 78%, #231419 78.2%, #0d0709 100%); }
+  .teal { background: radial-gradient(60% 70% at 30% 30%, #1f6b6a 0%, transparent 70%), radial-gradient(50% 60% at 90% 100%, #0f2b3d 0%, transparent 70%), #07161c; }
+  .stripe { background: repeating-linear-gradient(90deg, #14161d 0 72px, #1b1e28 72px 144px); }
+  .stripe::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: linear-gradient(transparent, rgba(255,255,255,.08)); }
+  .split { padding: 0; min-height: 70vh; align-content: stretch; grid-template-columns: 62fr 38fr; gap: 0; }
+  .split > div { padding: 120px var(--gutter, 24px) 80px; max-width: none; display: grid; align-content: center; gap: 14px; }
+  @media (max-width: 700px) { .split { grid-template-columns: 1fr; } .split > div { padding: 64px var(--gutter, 24px); } }
+  .split .dark { background: #0c0d11; }
+  .split .light { background: #fff; }
+  .how { max-width: 44rem; }
+  .how li { margin: 6px 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body id="top">
+
+<header data-demo-nav></header>
+
+<section class="dark night" id="work">
+  <div class="eyebrow">Dark surface &middot; declares --nav-ink: light</div>
+  <h1>Lorem ipsum dolor sit amet</h1>
+  <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</section>
+
+<section class="light" id="writing">
+  <div class="eyebrow">Light surface &middot; declares nothing</div>
+  <h2>Consectetur adipiscing elit</h2>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</section>
+
+<section class="dark dune" id="press">
+  <div class="eyebrow">Dark &middot; a photograph, made of gradients</div>
+  <h2>Sed do eiusmod tempor</h2>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</section>
+
+<section class="paper" id="about">
+  <div class="eyebrow">Light &middot; warm paper</div>
+  <h2>Ut labore et dolore</h2>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</section>
+
+<section class="split">
+  <div class="dark"><div class="eyebrow">Dark half</div><h2>Lorem.</h2></div>
+  <div class="light"><div class="eyebrow">Light half</div><h2>Ipsum.</h2></div>
+</section>
+
+<section class="dark teal">
+  <div class="eyebrow">Dark &middot; teal</div>
+  <h2>Magna aliqua</h2>
+  <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</section>
+
+<section class="light">
+  <div class="eyebrow">Light</div>
+  <h2>How to use it</h2>
+  <ul class="how">
+    <li><code>&lt;link rel="stylesheet" href="nav.css"&gt;</code></li>
+    <li><code>&lt;header data-glass-nav&gt;&lt;/header&gt;</code> or <code>mountNav(el, options)</code></li>
+    <li>Add <code>--nav-ink: light</code> to every dark surface the bar passes over.</li>
+  </ul>
+</section>
+
+<section class="dark stripe" id="contact">
+  <div class="eyebrow">Dark &middot; the last band</div>
+  <h2>Duis aute irure</h2>
+  <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</section>
+
+<script type="module">
+  import { mountNav } from "./nav.js";
+  // Everything here is optional. `github` turns on the commit chip: swap the
+  // `repo: "owner/name"` for a public repo of your own; without it the chip
+  // shows `fallback` only, which is also what shows if GitHub does not answer.
+  mountNav(document.querySelector("[data-demo-nav]"), {
+    name: "your name",
+    links: [
+      { href: "#work", label: "Work" },
+      { href: "#writing", label: "Writing" },
+      { href: "#press", label: "Press" },
+      { href: "#about", label: "About" },
+    ],
+    cta: { href: "#contact", label: "Get in touch" },
+    socials: [
+      { href: "https://github.com/", label: "GitHub" },
+      { href: "https://x.com/", label: "X" },
+      { href: "https://www.instagram.com/", label: "Instagram" },
+    ],
+    github: {
+      fallback: [
+        { sha: "a1b2c3d", date: new Date(Date.now() - 3 * 3600e3).toISOString(), url: "https://github.com/", branch: "main" },
+      ],
+    },
+  });
+</script>
+</body>
+</html>

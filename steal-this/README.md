@@ -1,18 +1,23 @@
 # steal-this
 
-Part of [motion-offcuts](../README.md). Like the desktop hero, this one is React with a Next.js demo rather than a plain-JavaScript module. Paths below are relative to this folder.
+Part of [JJ-Martin-Quesada-free-web-components](../README.md). Like the desktop hero, this one is React with a Next.js demo rather than a plain-JavaScript module. Paths below are relative to this folder.
 
 A page that lists repos as relics burning under an eclipse. Black mountains stand against a vermilion sun, and as the reader goes down the page a moon covers it, until it is a black disc in a red corona. In front of the mountains each repo has a god of its own, built in three.js, with its name in smoke type beside it. This is the page as it stands on [jjmartin.co/steal-this](https://jjmartin.co/steal-this), with the site's nav and footer left out.
 
+![Down the page on jjmartin.co: each relic in turn as the eclipse closes](screenshots/steal-this-scroll.gif)
+
 ![The eclipse at the top of the page, the Listener and its staff](screenshots/eclipse.jpg)
 
+Each relic, moving:
+
 <p>
-  <img src="screenshots/janus.jpg" width="49%" alt="Janus: a black ovoid split in two, a face on either half" />
-  <img src="screenshots/eye.jpg" width="49%" alt="An eye engraved in gold, a galaxy for its iris" />
-  <img src="screenshots/island.jpg" width="49%" alt="A floating island with a walk-up, a bare tree and a waterfall" />
-  <img src="screenshots/kings.jpg" width="49%" alt="Two colossal kings at the screen's edges, swords raised" />
-  <img src="screenshots/masks.jpg" width="49%" alt="A great black mask, lesser masks circling it" />
-  <img src="screenshots/proteus.jpg" width="49%" alt="Proteus unwound into a leaning helix of cards" />
+  <img src="screenshots/listener.gif" width="49%" alt="The Listener writing its ring of burning ink over the healer's staff" />
+  <img src="screenshots/janus.gif" width="49%" alt="Janus: a black ovoid split in two, a face on either half" />
+  <img src="screenshots/eye.gif" width="49%" alt="An eye engraved in gold, a galaxy for its iris" />
+  <img src="screenshots/island.gif" width="49%" alt="A floating island with a walk-up, a bare tree and a waterfall" />
+  <img src="screenshots/kings.gif" width="49%" alt="Two colossal kings at the screen's edges, swords raised" />
+  <img src="screenshots/masks.gif" width="49%" alt="A great black mask, lesser masks circling it" />
+  <img src="screenshots/proteus.gif" width="49%" alt="Proteus unwound into a leaning helix of cards" />
 </p>
 
 <p>

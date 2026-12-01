@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner coin</title>
+<meta name="description" content="A coin for the corner of a page: engraved at rest, colour and turning on hover, springing onto a face when it lets go. CSS 3D, no dependencies.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="coin.css">
+<style>
+  :root { --display: "Cormorant Garamond", Georgia, serif; --serif: "EB Garamond", Georgia, serif; --caps: "Aboreto", Georgia, serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 18px/1.5 var(--serif); color: #1a1a1a; background: #fff; }
+  section { padding: 72px max(16px, 4vw); }
+  .light { background: #fff; }
+  .dark { background: #14110f; color: #efe6da; --coin-ink: #efe6da; }
+  .wrap { max-width: 1000px; margin: 0 auto; display: grid; gap: 20px; }
+  .caps { font: 12px var(--caps); letter-spacing: .14em; opacity: .6; margin: 0; }
+  h1 { font: 400 clamp(44px, 7vw, 76px)/1 var(--display); margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; max-width: 40rem; }
+  .big { display: grid; place-items: center; padding: 56px 0; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row button { font: 12px var(--caps); letter-spacing: .14em; padding: 12px 18px; border-radius: 99px; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; }
+  code { font: 14px ui-monospace, Menlo, monospace; }
+  .tall { min-height: 40vh; }
+</style>
+</head>
+<body>
+<section class="light">
+  <div class="wrap">
+    <p class="caps">free web components · corner coin</p>
+    <h1>Corner coin</h1>
+    <p>The coin in the bottom-right corner of this page is the real use: hover it, press it, or tab to it. Below, a large copy so the motion is easy to see.</p>
+    <div class="big" id="big"></div>
+    <div class="row">
+      <button id="load" type="button">spin while loading (2.5s)</button>
+    </div>
+    <p class="caps" id="status">at rest</p>
+  </div>
+</section>
+<section class="dark tall">
+  <div class="wrap">
+    <p class="caps">on a dark ground</p>
+    <p>Scroll the corner coin over this section. The faces darken as they turn away from you, the rim is grey at rest and bronze once engaged, and nothing about it needs the ground to be light.</p>
+    <div class="big" id="big2"></div>
+  </div>
+</section>
+<section class="light">
+  <div class="wrap">
+    <p>Bring your own faces: <code>createCoin({ mono: "mono.png", colour: "colour.png" })</code>. MIT licence, see <code>../LICENSE</code>.</p>
+  </div>
+</section>
+<script type="module">
+  import { createCoin } from "./coin.js";
+  const status = document.getElementById("status");
+  // The corner coin: a button that logs a press.
+  window.corner = createCoin({ label: "Corner coin", onPress: () => { status.textContent = "pressed the corner coin"; } });
+  // Large copies, in the flow.
+  window.big = createCoin({ parent: document.getElementById("big"), fixed: false, size: "240px", depth: "12px", label: "Large coin" });
+  createCoin({ parent: document.getElementById("big2"), fixed: false, size: "160px", depth: "8px", letter: "K", label: "Large coin on dark" });
+  document.getElementById("load").addEventListener("click", () => {
+    status.textContent = "loading…";
+    window.big.spinWhile(new Promise((r) => setTimeout(r, 2500))).then(() => { status.textContent = "arrived: coasted onto a face"; });
+  });
+</script>
+</body>
+</html>
