@@ -9,7 +9,7 @@ python3 -m http.server
 # then http://localhost:8000/bulging-grid/
 ```
 
-![The grid, a swell pushing it out](screenshots/grid.jpg)
+![The grid: swells drifting and breathing, the pointer pushing it out](screenshots/grid.gif)
 
 ## How it moves
 

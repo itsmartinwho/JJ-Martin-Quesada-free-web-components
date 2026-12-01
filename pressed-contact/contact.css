@@ -1,0 +1,589 @@
+/* pressed-contact: a mark blind-embossed into coloured paper beside a contact
+   form. The fields are wells sunk into the paper, the button a plate raised
+   from it, the labels and links raised letters. No ink, no white boxes: all
+   of it is the paper's own colour, lit from the upper left.
+
+   The paper is a few custom properties on `.pc`; every colour derives from them,
+   so any paper works (set `data-paper`, or define your own block):
+     --paper   the paper, and what a raised letter is made of
+     --umbra   what turns from the light, as an "r g b" triplet: the shade
+     --light   what turns to it, as a triplet, and --lit how strongly: white on
+               a pale paper, a tint of the paper on a dark one, where an emboss
+               reads more by its lit edge than by its shade
+     --ink     what is typed, the focus ring, the error
+     --fill    how much ink the profile links have in their fill
+   The embossed mark (contact.js) reads --umbra, --light and --lit too.
+
+   Fonts: Aboreto (capitals), EB Garamond (what is typed and read), Cormorant
+   Garamond (names). Set --pc-caps, --pc-serif, --pc-display to change them. */
+
+.pc,
+.pc[data-paper="white"] {
+  --paper: #ffffff;
+  --umbra: 56 64 82;
+  --light: 255 255 255;
+  --lit: 1;
+  --ink: #1a1a1a;
+  --fill: 16%;
+}
+
+.pc[data-paper="rust"] {
+  --paper: #8f2810;
+  --umbra: 28 5 1;
+  --light: 255 170 138;
+  --lit: 0.5;
+  --ink: #fbeae4;
+  --fill: 26%;
+  color-scheme: dark;
+}
+
+.pc[data-paper="oxblood"] {
+  --paper: #3a0f0a;
+  --umbra: 6 0 0;
+  --light: 255 140 110;
+  --lit: 0.5;
+  --ink: #f6e3dc;
+  --fill: 22%;
+  color-scheme: dark;
+}
+
+.pc {
+  --pc-caps: Aboreto, "Times New Roman", serif;
+  --pc-serif: "EB Garamond", Georgia, serif;
+  --pc-display: "Cormorant Garamond", Georgia, serif;
+  /* Room kept clear above the card's content (a nav, a switcher). */
+  --pc-top: 1rem;
+
+  container: pc / size;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  /* The card sizes itself by its container, so it needs a definite height. A
+     screen too short for the mark and the form scrolls instead of crushing them. */
+  height: max(100svh, 38rem);
+  background: var(--paper);
+  color: var(--ink);
+  caret-color: var(--ink);
+  font-family: var(--pc-serif);
+
+  /* The light as colours, at the strength the paper takes: a crisp edge catches
+     the most of it, a soft one a little less, a glow around a raised plate the
+     least (more reads as glowing, not pressed). */
+  --glint: rgb(var(--light) / calc(1.5 * var(--lit)));
+  --sheen: rgb(var(--light) / calc(0.88 * var(--lit)));
+  --halo: rgb(var(--light) / calc(0.5 * var(--lit)));
+  /* The paper a step lower: a focused well. */
+  --lower: color-mix(in oklab, var(--paper), rgb(var(--umbra)) 6%);
+  /* The reader's marks: the focus ring and a failed send. */
+  --ring: color-mix(in srgb, var(--ink) 72%, transparent);
+  --alert: color-mix(in oklab, var(--ink) 55%, #ff5124);
+  /* A word pressed in, a step darker than the paper it is cut from. */
+  --pressed-in: color-mix(in oklab, var(--paper), rgb(var(--umbra)) 70%);
+}
+
+.pc *,
+.pc *::before,
+.pc *::after {
+  box-sizing: border-box;
+}
+
+.pc__pad {
+  --side: clamp(1.25rem, 4.4cqi, 3.4rem);
+  /* The mark's size, and the form's width. */
+  --coin: clamp(14rem, min(33cqi, 56cqh), 32rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.5rem, 9cqi, 9rem);
+  height: 100%;
+  padding: calc(var(--pc-top) + 1rem) var(--side) 5.5rem;
+}
+
+.pc__pad p {
+  margin: 0;
+}
+
+/* ── The mark ── */
+.pc__emblem {
+  flex: none;
+  position: relative;
+  display: block;
+  width: var(--coin);
+  height: var(--coin);
+}
+
+/* The live emboss: an inline <svg> whose shapes carry a lighting filter
+   (contact.js). Lit and shaded edges fall a little past the shape's box. */
+.pc__emblem > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* A baked emblem (bake-coin.mjs) is an <img class="pc__engraving">: the box and
+   a sixteenth of it past every side, where the rim is lit and shaded. */
+.pc__engraving {
+  position: absolute;
+  left: -6.25%;
+  top: -6.25%;
+  width: 112.5%;
+  height: 112.5%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── The form, and the links under it ── */
+.pc__column {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: clamp(22rem, 30cqi, 30rem);
+  min-width: 0;
+}
+
+.pc__slot {
+  display: grid;
+}
+
+/* The form and its confirmation share one place, so the card does not shift
+   when one stands in for the other. */
+.pc__slot > * {
+  grid-area: 1 / 1;
+}
+
+.pc__form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.7cqh, 1.7rem);
+  min-width: 0;
+}
+
+.pc__slot[data-sent="true"] .pc__form {
+  visibility: hidden;
+}
+
+.pc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Raised letters: the paper's own colour, lit on the edge that faces the light
+   and shaded on the one that turns from it. */
+.pc-pressed {
+  color: var(--paper);
+  text-shadow:
+    -1px -1px 0 var(--glint),
+    -1px -1px 1.5px var(--halo),
+    1px 1px 0 rgb(var(--umbra) / 0.9),
+    1.5px 1.5px 1px rgb(var(--umbra) / 0.45);
+}
+
+.pc__label {
+  align-self: flex-start;
+  padding-left: 0.15rem;
+  font-family: var(--pc-caps);
+  font-size: 0.9rem;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* A well: the paper pressed down. Shaded where the wall turns from the light
+   (top and left), lit where it faces it (bottom and right). */
+.pc__well {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--pc-serif);
+  /* 16px at the least, or iOS zooms the page on focus. */
+  font-size: max(16px, 1.1rem);
+  line-height: 1.4;
+  box-shadow:
+    inset 2px 2px 6px rgb(var(--umbra) / 0.36),
+    inset 1px 1px 1px rgb(var(--umbra) / 0.28),
+    inset -2px -2px 4px var(--sheen),
+    1px 1px 0 var(--sheen),
+    -1px -1px 1px rgb(var(--umbra) / 0.08);
+  transition:
+    box-shadow 260ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pc__area {
+  resize: none;
+  height: clamp(6.5rem, 17cqh, 10.5rem);
+}
+
+/* Focus sinks the well further, and rings it so a keyboard can see where it
+   is: ink, thin, clear of the edge. */
+.pc__well:focus {
+  outline: none;
+  background: var(--lower);
+  box-shadow:
+    inset 3px 3px 8px rgb(var(--umbra) / 0.5),
+    inset 1px 1px 2px rgb(var(--umbra) / 0.4),
+    inset -2px -2px 4px var(--sheen),
+    1px 1px 0 var(--sheen);
+}
+
+.pc__well:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+/* A browser's autofill paints its own colour over a field; keep the paper's. */
+.pc__well:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  transition: background-color 600000s 0s;
+}
+
+/* ── The plate: raised from the paper, its word sunk into it ── */
+.pc__actions {
+  position: relative;
+  padding-top: 0.2rem;
+}
+
+.pc__plate {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 11rem;
+  margin: 0;
+  padding: 1.05rem 2.2rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background:
+    linear-gradient(145deg, rgb(var(--light) / calc(0.4 * var(--lit))), rgb(var(--umbra) / 0.06)),
+    var(--paper);
+  color: var(--paper);
+  cursor: pointer;
+  box-shadow:
+    -3px -3px 8px var(--halo),
+    3px 3px 9px rgb(var(--umbra) / 0.3),
+    inset 1px 1px 0 var(--sheen),
+    inset -1px -1px 0 rgb(var(--umbra) / 0.12);
+  transition:
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    background 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .pc__plate:hover:not(:disabled) {
+    box-shadow:
+      -4px -4px 10px var(--sheen),
+      4px 4px 12px rgb(var(--umbra) / 0.34),
+      inset 1px 1px 0 var(--glint),
+      inset -1px -1px 0 rgb(var(--umbra) / 0.12);
+  }
+}
+
+/* Pressed (and while it sends): the plate goes down into the paper. */
+.pc__plate:active,
+.pc__plate:disabled {
+  background:
+    linear-gradient(145deg, rgb(var(--umbra) / 0.06), rgb(var(--light) / calc(0.15 * var(--lit)))),
+    var(--paper);
+  box-shadow:
+    inset 2px 2px 6px rgb(var(--umbra) / 0.36),
+    inset 1px 1px 1px rgb(var(--umbra) / 0.26),
+    inset -2px -2px 4px var(--sheen),
+    1px 1px 0 var(--sheen);
+  transform: translateY(1px);
+}
+
+.pc__plate:disabled {
+  cursor: progress;
+}
+
+.pc__plate:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 5px;
+}
+
+/* The word is cut into the plate: the edge facing the light is shaded, the one
+   turning to it lit: raised letters, turned over. */
+.pc__sunk {
+  display: block;
+  font-family: var(--pc-caps);
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  /* The tracking trails the last letter; this balances it. */
+  padding-left: 0.32em;
+  text-transform: uppercase;
+  color: inherit;
+  text-shadow:
+    1px 1px 0 var(--glint),
+    1px 1px 1.5px var(--halo),
+    -1px -1px 0 rgb(var(--umbra) / 0.85),
+    -1.5px -1.5px 1px rgb(var(--umbra) / 0.4);
+}
+
+/* Under the plate and out of the flow, so a failed send does not move the card. */
+.pc__error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.8rem;
+  font-family: var(--pc-serif);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--alert);
+}
+
+.pc__error:empty {
+  display: none;
+}
+
+/* ── Sent ── */
+.pc__sent {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  outline: none;
+}
+
+.pc__sent[hidden] {
+  display: none;
+}
+
+.pc__done {
+  font-family: var(--pc-caps);
+  font-size: clamp(2rem, 3.6cqi, 3rem);
+  line-height: 1;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  text-transform: uppercase;
+  text-shadow:
+    -2px -2px 0 var(--glint),
+    1.5px 1.5px 0 rgb(var(--umbra) / 0.9),
+    2px 2px 2px rgb(var(--umbra) / 0.4);
+}
+
+.pc__again {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  cursor: pointer;
+  font-family: var(--pc-caps);
+  font-size: 0.86rem;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.pc__again:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ── Elsewhere: the profiles, raised from the paper under the form ──
+   The labels' own letters with a little ink in the fill (--fill) so a name
+   reads at once. Reached, a word is pressed in, as the plate goes down: the
+   same letters turned over, a step darker, and a groove under them.
+
+   Beside the mark the row hangs into the card's quiet foot: its own height is
+   taken back out of the column's, so the form and the mark stay centred on each
+   other. */
+.pc__elsewhere {
+  --gap: clamp(1.8rem, 4.5cqh, 2.6rem);
+  /* A word's box: its line and the padding above and below it. */
+  --row: 2.36rem;
+  margin: var(--gap) 0 calc(-1 * (var(--gap) + var(--row)));
+}
+
+.pc__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 25rem;
+  margin: 0 -0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pc__link {
+  position: relative;
+  display: block;
+  /* A hand's width to land on, round words that stay small. */
+  padding: 0.8rem 0.45rem;
+  border-radius: 0.4rem;
+  font-family: var(--pc-caps);
+  font-size: 0.76rem;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: color-mix(in oklab, var(--paper), var(--ink) var(--fill));
+  transition:
+    color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    text-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The groove a pressed word leaves: shaded on the edge that turns from the
+   light, lit on the one that faces it. It stops at the last letter. */
+.pc__link::after {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  right: calc(0.45rem + 0.22em);
+  bottom: 0.55rem;
+  height: 2px;
+  background: linear-gradient(rgb(var(--umbra) / 0.42) 50%, var(--glint) 50%);
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .pc__link:hover {
+    color: var(--pressed-in);
+    text-shadow:
+      1px 1px 0 var(--glint),
+      -1px -1px 0 rgb(var(--umbra) / 0.85),
+      -1.5px -1.5px 1px rgb(var(--umbra) / 0.4);
+    transform: translateY(1px);
+  }
+
+  .pc__link:hover::after {
+    opacity: 1;
+  }
+}
+
+.pc__link:active,
+.pc__link:focus-visible {
+  color: var(--pressed-in);
+  text-shadow:
+    1px 1px 0 var(--glint),
+    -1px -1px 0 rgb(var(--umbra) / 0.85),
+    -1.5px -1.5px 1px rgb(var(--umbra) / 0.4);
+  transform: translateY(1px);
+}
+
+.pc__link:active::after,
+.pc__link:focus-visible::after {
+  opacity: 1;
+}
+
+.pc__link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 0;
+}
+
+/* ── Narrow: the mark above, the form under it ── */
+@container pc (max-width: 44rem) {
+  .pc__pad {
+    /* What the form leaves, in height: the mark takes the rest. */
+    --coin: clamp(6rem, min(60cqi, 100cqh - 40rem), 17rem);
+    flex-direction: column;
+    gap: clamp(1rem, 3.2cqh, 2rem);
+    padding-bottom: 4.5rem;
+  }
+
+  .pc__column {
+    width: min(100%, 28rem);
+  }
+
+  /* Under the stack the row is in the flow; the four words run the form's width. */
+  .pc__elsewhere {
+    --gap: clamp(1.5rem, 3cqh, 2rem);
+    margin-bottom: 0;
+  }
+
+  .pc__links {
+    max-width: none;
+  }
+
+  .pc__form {
+    gap: clamp(0.8rem, 2.2cqh, 1.2rem);
+  }
+
+  .pc__area {
+    height: clamp(4rem, 9.5cqh, 8rem);
+  }
+
+  .pc__well {
+    padding: 0.75rem 1rem;
+  }
+
+  .pc__plate {
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  .pc__label {
+    font-size: 0.84rem;
+  }
+}
+
+/* A phone short enough that the stack would crowd the top: a tighter form, and
+   the mark gives up the rest. */
+@container pc (max-width: 44rem) and (max-height: 44rem) {
+  .pc__pad {
+    --coin: clamp(4.5rem, 100cqh - 35rem, 17rem);
+    gap: 1rem;
+  }
+
+  .pc__form {
+    gap: 0.7rem;
+  }
+
+  .pc__field {
+    gap: 0.45rem;
+  }
+
+  .pc__well {
+    padding: 0.6rem 0.9rem;
+  }
+
+  .pc__area {
+    height: 3.6rem;
+  }
+
+  .pc__plate {
+    padding: 0.8rem 1.5rem;
+  }
+
+  .pc__elsewhere {
+    --gap: 1.1rem;
+  }
+}
+
+/* A screen too narrow for the four words at their tracking: tighter, so they
+   stay on one line. */
+@container pc (max-width: 22rem) {
+  .pc__link {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+  }
+
+  .pc__link::after {
+    right: calc(0.45rem + 0.16em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc__well,
+  .pc__plate,
+  .pc__link,
+  .pc__link::after {
+    transition: none;
+  }
+}

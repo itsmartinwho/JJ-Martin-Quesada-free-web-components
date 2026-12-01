@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressed contact</title>
+<meta name="description" content="A mark blind-embossed into coloured paper beside a contact form: debossed wells, a raised plate, profile links pressed in. Plain HTML, CSS and JS.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="./contact.css">
+<style>
+  /* The demo page: the card full screen, a bar of switches pressed into its top,
+     and a short note under it. The card itself is everything inside .pc. */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1a1a1a; font: 18px/1.5 "EB Garamond", Georgia, serif; }
+  .bar { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: 0.9rem clamp(0.8rem, 3vw, 2rem) 0; }
+  .bar .group { display: flex; flex-wrap: wrap; align-items: center; }
+  .bar .name { font: 0.76rem/1 var(--pc-caps); letter-spacing: 0.22em; padding: 0.8rem 0.45rem; text-transform: uppercase; text-decoration: none; }
+  .bar .name.pc-pressed { color: color-mix(in oklab, var(--paper), var(--ink) var(--fill)); }
+  .bar button { appearance: none; background: none; border: 0; margin: 0; cursor: pointer; }
+  .bar button[aria-pressed="true"] { color: var(--pressed-in); text-shadow: 1px 1px 0 var(--glint), -1px -1px 0 rgb(var(--umbra) / 0.85), -1.5px -1.5px 1px rgb(var(--umbra) / 0.4); }
+  .bar button[aria-pressed="true"]::after { opacity: 1; }
+  .bar .sep { width: 1px; height: 0.9rem; margin: 0 0.6rem; background: rgb(var(--umbra) / 0.4); }
+  .note { max-width: 46rem; margin: 0 auto; padding: 40px 16px 64px; display: grid; gap: 12px; font-size: 16px; color: #6b6d73; }
+  .note p { margin: 0; }
+  .note a { color: inherit; text-underline-offset: 3px; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  @media (max-width: 600px) { .bar .name { font-size: 0.7rem; letter-spacing: 0.16em; padding-inline: 0.3rem; } .bar .sep { margin: 0 0.3rem; } }
+</style>
+</head>
+<body>
+
+<main class="pc" data-pressed-contact data-paper="oxblood" data-endpoint="" style="--pc-top: 3.4rem">
+
+  <div class="bar">
+    <div class="group">
+      <a class="name pc-pressed" href="../">free web components</a>
+    </div>
+    <div class="group">
+      <div class="group">
+        <button type="button" class="pc__link pc-pressed" data-paper="oxblood" aria-pressed="true">Oxblood</button>
+        <button type="button" class="pc__link pc-pressed" data-paper="rust" aria-pressed="false">Rust</button>
+        <button type="button" class="pc__link pc-pressed" data-paper="white" aria-pressed="false">White</button>
+      </div>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="group" role="group" aria-label="What a send does">
+        <button type="button" class="pc__link pc-pressed" data-demo="" aria-pressed="true">Sends</button>
+        <button type="button" class="pc__link pc-pressed" data-demo="error" aria-pressed="false">Fails</button>
+      </div>
+    </div>
+  </div>
+
+  <h1 hidden>Contact</h1>
+  <div class="pc__pad">
+
+    <!-- The mark. Swap this <svg> for your own (any monochrome shape), or for
+         <img class="pc__engraving" src="coin-oxblood.png" alt=""> once baked. -->
+    <span class="pc__emblem" aria-hidden="true">
+        <svg viewBox="0 0 400 400" role="img" aria-label="" aria-hidden="true">
+          <!-- The stand-in mark: any monochrome shape works; only its alpha is used. A disc with an engraved
+               rim of ticks, a ring groove, a twelve-petal rosette and a centre, all cut out with a mask. -->
+          <mask id="pc-mark-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+            <rect width="400" height="400" fill="#fff"/>
+            <g fill="#000"><rect x="198.5" y="22" width="3" height="14" transform="rotate(0 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(6 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(12 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(18 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(24 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(30 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(36 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(42 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(48 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(54 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(60 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(66 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(72 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(78 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(84 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(90 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(96 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(102 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(108 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(114 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(120 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(126 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(132 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(138 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(144 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(150 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(156 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(162 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(168 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(174 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(180 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(186 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(192 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(198 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(204 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(210 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(216 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(222 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(228 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(234 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(240 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(246 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(252 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(258 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(264 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(270 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(276 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(282 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(288 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(294 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(300 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(306 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(312 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(318 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(324 200 200)"/><rect x="198.5" y="22" width="3" height="14" transform="rotate(330 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(336 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(342 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(348 200 200)"/><rect x="198.5" y="22" width="3" height="7" transform="rotate(354 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(0 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(30 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(60 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(90 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(120 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(150 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(180 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(210 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(240 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(270 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(300 200 200)"/><ellipse cx="200" cy="138" rx="15" ry="38" transform="rotate(330 200 200)"/></g>
+            <circle cx="200" cy="200" r="168" fill="none" stroke="#000" stroke-width="4"/>
+            <circle cx="200" cy="200" r="70" fill="none" stroke="#000" stroke-width="5"/>
+            <circle cx="200" cy="200" r="28" fill="none" stroke="#000" stroke-width="4"/>
+          </mask>
+          <circle cx="200" cy="200" r="190" fill="#000" mask="url(#pc-mark-cut)"/>
+        </svg>
+    </span>
+
+    <div class="pc__column">
+      <div class="pc__slot" data-sent="false">
+        <form class="pc__form" aria-label="Contact" novalidate>
+          <div class="pc__field">
+            <label class="pc__label pc-pressed" for="pc-name">Name</label>
+            <input id="pc-name" class="pc__well" type="text" name="name" autocomplete="name" required>
+          </div>
+          <div class="pc__field">
+            <label class="pc__label pc-pressed" for="pc-email">Email</label>
+            <input id="pc-email" class="pc__well" type="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="pc__field">
+            <label class="pc__label pc-pressed" for="pc-message">Message</label>
+            <textarea id="pc-message" class="pc__well pc__area" name="message" required></textarea>
+          </div>
+          <div class="pc__actions">
+            <button type="submit" class="pc__plate" aria-busy="false"><span class="pc__sunk">Send</span></button>
+            <p class="pc__error" role="alert"></p>
+          </div>
+        </form>
+        <div class="pc__sent" role="status" tabindex="-1" hidden>
+          <p class="pc-pressed pc__done">Sent</p>
+          <button type="button" class="pc__again pc-pressed">Send another</button>
+        </div>
+      </div>
+
+      <nav class="pc__elsewhere" aria-label="Elsewhere">
+        <ul class="pc__links">
+          <li><a class="pc__link pc-pressed" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub</a></li>
+          <li><a class="pc__link pc-pressed" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a></li>
+          <li><a class="pc__link pc-pressed" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (opens in a new tab)">X</a></li>
+          <li><a class="pc__link pc-pressed" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<section class="note">
+  <p>The design of jjmartin.co's contact page, and the home page's last card. This demo sends nothing: with no <code>data-endpoint</code> a send only shows its states. Set <code>data-endpoint</code> on the card to a Formspree form (or anything that takes JSON) to send for real. "Fails" shows the error state.</p>
+  <p>The mark is an SVG pressed into the paper live by a lighting filter. Put your own monochrome SVG in its place; see the <a href="./README.md">README</a>, and how to bake it to an image once.</p>
+  <p>MIT licence. From jjmartin.co.</p>
+</section>
+
+<script src="./contact.js"></script>
+<script>
+  // The demo's switches: the paper, and what a send does.
+  var card = document.querySelector("[data-pressed-contact]");
+  function group(attr, apply) {
+    var buttons = document.querySelectorAll("button[" + attr + "]");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        buttons.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        apply(b.getAttribute(attr));
+      });
+    });
+  }
+  group("data-paper", function (v) { card.dataset.paper = v; });
+  group("data-demo", function (v) { card.dataset.demo = v; });
+  var q = new URLSearchParams(location.search);
+  if (q.get("paper")) document.querySelector('button[data-paper="' + q.get("paper") + '"]')?.click();
+</script>
+</body>
+</html>

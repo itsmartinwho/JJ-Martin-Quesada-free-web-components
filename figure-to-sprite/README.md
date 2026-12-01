@@ -38,9 +38,29 @@ Rain falls from the first frame to the last, in front, faint. It is made of the 
 - **Bright.** White at three strengths, and the sprite's one thin accent part, here the pennant, alone in pale teal with a soft glow.
 - **Role.** The picture's own colours, placed by part: light fill, mid, outline, and the accent.
 
-![The four palettes](screenshots/palettes.jpg)
+![The four palettes, on JJ's photograph and the kitten](screenshots/palettes-jjmartin.jpg)
+
+On the stand-ins:
+
+<img src="screenshots/palettes.jpg" width="49%" alt="The four palettes on the stand-ins" />
 
 ## Screenshots
+
+Each transition on JJ's photograph and the 1-bit kitten from YUDHO's "I will survive" that jjmartin.co used, over the site's blue silk under fluted glass. Retype is the one that shipped, recorded from the site itself; erosion and rain are the same module run on the same material.
+
+### Retype
+
+![Retype on jjmartin.co](screenshots/retype-jjmartin.gif)
+
+### Erosion
+
+![Erosion on JJ's photograph](screenshots/erosion-jjmartin.gif)
+
+### Rain
+
+![Rain on JJ's photograph](screenshots/rain-jjmartin.gif)
+
+On the stand-ins in this folder:
 
 | Erosion | Rain | Retype |
 | --- | --- | --- |

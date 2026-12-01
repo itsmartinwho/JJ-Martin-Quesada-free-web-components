@@ -1,4 +1,4 @@
-/* motion-offcuts runtime: mounts sketches, runs their frames only while they
+/* JJ-Martin-Quesada-free-web-components runtime: mounts sketches, runs their frames only while they
    are on screen and the tab is showing, and draws their controls.
 
    A page places a sketch with

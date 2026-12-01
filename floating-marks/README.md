@@ -68,22 +68,34 @@ The pieces read nothing but `placeholders.js`. It exports:
 
 ## Screenshots
 
-Each piece, running on the stand-ins, and again as used on jjmartin.co.
+Each piece as it ran on jjmartin.co, on JJ's photograph and the site's blue silk under fluted glass, and below it the same piece on the stand-ins in this folder.
 
-| | Demo | On jjmartin.co |
-| --- | --- | --- |
-| Spheres | ![](screenshots/spheres.jpg) | ![](screenshots/spheres-jjmartin.jpg) |
-| Coins | ![](screenshots/coins.jpg) | ![](screenshots/coins-jjmartin.jpg) |
-| Orbit | ![](screenshots/orbit.jpg) | ![](screenshots/orbit-jjmartin.jpg) |
-| Deck | ![](screenshots/deck.jpg) | ![](screenshots/deck-jjmartin.jpg) |
-| Index | ![](screenshots/index.jpg) | ![](screenshots/index-jjmartin.jpg) |
+### Spheres
 
-## Where it came from
+![Spheres on jjmartin.co](screenshots/spheres-jjmartin.gif)
 
-- Spheres: the floating balls of 100k.studio.
-- Coins: the engraved corner coin on jjmartin.co.
-- Orbit: the Orbit tile of Bureau Cool.
-- Deck: the stacked records of Unveil.
-- Index: Unveil's filter bar, which does the same job for a page of work.
+<img src="screenshots/spheres.jpg" width="49%" alt="Spheres on the stand-ins" />
 
-MIT licence, see `../LICENSE`.
+### Coins
+
+![Coins on jjmartin.co](screenshots/coins-jjmartin.gif)
+
+<img src="screenshots/coins.jpg" width="49%" alt="Coins on the stand-ins" />
+
+### Orbit
+
+![Orbit on jjmartin.co](screenshots/orbit-jjmartin.gif)
+
+<img src="screenshots/orbit.jpg" width="49%" alt="Orbit on the stand-ins" />
+
+### Deck
+
+![Deck on jjmartin.co](screenshots/deck-jjmartin.gif)
+
+<img src="screenshots/deck.jpg" width="49%" alt="Deck on the stand-ins" />
+
+### Index
+
+![Index on jjmartin.co](screenshots/index-jjmartin.gif)
+
+<img src="screenshots/index.jpg" width="49%" alt="Index on the stand-ins" />

@@ -1,0 +1,133 @@
+/* Corner coin. One CSS 3D element in both states: the engraved mono face at
+   rest, the colour face cross-faded over it and turning once engaged.
+   coin.js writes --angle and --shade every frame; everything else is here.
+
+   Tokens, set on :root or on the coin itself:
+     --coin-size    diameter (62px; 45px under 700px wide)
+     --coin-depth   thickness (3px; 2.4px under 700px wide)
+     --coin-right, --coin-bottom   distance from the corner
+     --coin-perspective  defaults to 6.77 x the size (420px at 62px)
+     --coin-ink     focus ring colour */
+
+.coin {
+  --coin-size: 62px;
+  --coin-depth: 3px;
+  --coin-right: clamp(16px, 4vw, 36px);
+  --coin-bottom: 24px;
+  --coin-ink: #1a1a1a;
+  position: fixed;
+  right: var(--coin-right);
+  bottom: calc(var(--coin-bottom) + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: var(--coin-size);
+  height: var(--coin-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  display: block;
+  cursor: pointer;
+  perspective: var(--coin-perspective, calc(var(--coin-size) * 6.77));
+  transform: scale(1);
+  transition: transform 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* In the flow instead of the corner (createCoin({ fixed: false })). */
+.coin--inline {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: auto;
+}
+
+.coin[data-engaged="true"] {
+  transform: scale(1.22);
+}
+
+.coin:focus { outline: none; }
+.coin:focus-visible {
+  outline: 1px solid var(--coin-ink);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.coin__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--angle, 0deg));
+}
+
+.coin__face,
+.coin__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.coin__face {
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(calc(var(--coin-depth) / 2));
+}
+
+.coin__face--back {
+  transform: rotateX(180deg) translateZ(calc(var(--coin-depth) / 2));
+}
+
+/* Lambert, more or less: a face turned away from the viewer goes dark. */
+.coin__face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* Same composition, same frame, so the fade reads as the coin colouring in. */
+.coin__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.coin__art--colour {
+  opacity: 0;
+  transition: opacity 360ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coin[data-engaged="true"] .coin__art--colour {
+  opacity: 1;
+}
+
+/* The edge: discs stacked through the thickness, hidden behind the faces until
+   the coin turns. Grey at rest, bronze once engaged. */
+.coin__rim {
+  background: #7d7d7d;
+  transition: background-color 360ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coin[data-engaged="true"] .coin__rim {
+  background: #8c5a33;
+}
+
+.coin__rim:nth-child(1) { transform: translateZ(calc(var(--coin-depth) * -0.4)); }
+.coin__rim:nth-child(2) { transform: translateZ(calc(var(--coin-depth) * -0.2)); }
+.coin__rim:nth-child(3) { transform: translateZ(0); }
+.coin__rim:nth-child(4) { transform: translateZ(calc(var(--coin-depth) * 0.2)); }
+.coin__rim:nth-child(5) { transform: translateZ(calc(var(--coin-depth) * 0.4)); }
+
+@media (max-width: 700px) {
+  .coin { --coin-size: 45px; --coin-depth: 2.4px; }
+}

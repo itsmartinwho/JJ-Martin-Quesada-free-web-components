@@ -15,5 +15,5 @@ export const repos: RelicItem[] = [
   { name: "apartment-hunter", title: "Apartment hunter", line: "Ranks New York rentals by what you care about, sunlight included.", url: gh("apartment-hunter"), homepage: null, relic: "isle" },
   { name: "career-compass", title: "Career compass", line: "Tell it what's wrong at work, and get three ways forward.", url: gh("career-compass"), homepage: null, relic: "kings" },
   { name: "pundit-accuracy-tracker", title: "Pundit evaluator", line: "How often pundits' predictions came true, on illustrative data.", url: gh("pundit-accuracy-tracker"), homepage: "https://pundit-accuracy-tracker.vercel.app", relic: "masks" },
-  { name: "motion-offcuts", title: "UI animations", line: "Animations cut from this site, free to drop into yours.", url: gh("motion-offcuts"), homepage: null, relic: "proteus" },
+  { name: "JJ-Martin-Quesada-free-web-components", title: "Free web components", line: "Animations and components from this site, free to drop into yours.", url: gh("JJ-Martin-Quesada-free-web-components"), homepage: null, relic: "proteus" },
 ];
